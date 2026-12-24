@@ -1,0 +1,26 @@
+name: my ci action
+
+on:
+  push:
+    branch:
+      - main
+
+  pull-request:
+    branches: 
+      - main 
+
+jobs:
+  test:
+    runs-on: ubuntu
+
+    steps: 
+      - name: checkout code
+        uses: actions/checkout@v4
+
+      - name: check html file
+        runs: |
+          test -f index.html
+          echo "html file exist!"
+
+      - name: display success
+        run: echo "ci pipeline successful!"      
